@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Un ejemplo digno de imitar — Estudio Bíblico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --card: #ffffff;
+      --muted: #6b5b4b;
+      --accent: #8a4b2f;
+      --accent-2: #c08b5b;
+      --glass: rgba(255,255,255,0.75);
+      --maxw: 1200px;
+      --shadow: 0 10px 30px rgba(41,30,21,0.12);
+      --shadow-light: 0 6px 20px rgba(41,30,21,0.06);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #f6efe6);
+      color: #2b271f;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header */
+    .church-header {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(138, 75, 47, 0.2);
+      margin-bottom: 30px;
+    }
+    
+    .church-name {
+      font-family: Merriweather, serif;
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    
+    .church-motto {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: center;
+      background: radial-gradient(1200px 500px at 10% 10%, rgba(138,75,47,0.06), transparent 20%), 
+                  linear-gradient(180deg, #fff 0%, #fbf6ef 100%);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    .hero-content h1 {
+      font-family: Merriweather, serif;
+      font-size: 36px;
+      color: #3a2e28;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    
+    .hero-image {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    /* Magazine Layout */
+    .magazine-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    
+    @media (min-width: 992px) {
+      .magazine-layout {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(41,30,21,0.1);
+    }
+    
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(138, 75, 47, 0.1);
+    }
+    
+    .card-number {
+      background: var(--accent);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 15px;
+    }
+    
+    .card-title {
+      font-family: Merriweather, serif;
+      font-size: 24px;
+      color: #3a2e28;
+      margin: 0;
+    }
+    
+    .card-content {
+      color: var(--muted);
+    }
+    
+    .card-content ul, .card-content ol {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .card-content li {
+      margin-bottom: 8px;
+    }
+    
+    /* Two-column layout for cards */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    @media (min-width: 768px) {
+      .two-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    /* Quote */
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding: 15px 20px;
+      margin: 20px 0;
+      background: linear-gradient(180deg, #fff 0%, rgba(192,139,91,0.03) 100%);
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+    }
+    
+    .quote-text {
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    .quote-reference {
+      text-align: right;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    
+    /* Interactive Elements */
+    .interactive-element {
+      background: linear-gradient(135deg, #f9f5f0, #f0e6d8);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .interactive-element:hover {
+      background: linear-gradient(135deg, #f0e6d8, #e8d9c5);
+    }
+    
+    .interactive-title {
+      font-family: Merriweather, serif;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      background: transparent;
+    }
+    
+    .sidebar-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .sidebar-title {
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: #3a2e28;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(138, 75, 47, 0.1);
+    }
+    
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .tag {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid rgba(138, 75, 47, 0.1);
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 767px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .hero {
+        padding: 20px;
+      }
+      
+      .hero-content h1 {
+        font-size: 28px;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .card-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Church Header -->
+    <header class="church-header">
+      <div class="church-name">Iglesia Bautista de Sola</div>
+      <div class="church-motto">Solo Cristo Salva</div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Estudio Bíblico · 60 Minutos</div>
+        <h1>Un ejemplo digno de imitar</h1>
+        <p class="lead">La unidad en la iglesia según Filipenses 2:1-11: cómo la actitud de Cristo motiva y sostiene nuestra unidad como cuerpo de Cristo.</p>
+        
+        <div class="interactive-element" onclick="scrollToSection('introduction')">
+          <div class="interactive-title">Comenzar Estudio</div>
+          <p>Haz clic para explorar cómo Cristo es nuestro ejemplo de unidad</p>
+        </div>
+      </div>
+      
+      <div class="hero-image">
+        <!-- Imagen de Unidad en Cristo -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <rect width="100%" height="100%" fill="#e8d9c5"/>
+          <circle cx="400" cy="300" r="200" fill="#8a4b2f" opacity="0.1"/>
+          <circle cx="250" cy="250" r="80" fill="#8a4b2f" opacity="0.2"/>
+          <circle cx="550" cy="350" r="80" fill="#c08b5b" opacity="0.2"/>
+          <circle cx="350" cy="400" r="80" fill="#6b5b4b" opacity="0.2"/>
+          <path d="M250,250 L400,300 L550,350 L350,400 Z" fill="none" stroke="#8a4b2f" stroke-width="4" stroke-dasharray="10,5"/>
+          <text x="400" y="200" text-anchor="middle" font-family="Merriweather, serif" font-size="36" fill="#3a2e28">Unidad en Cristo</text>
+          <text x="400" y="500" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="20" fill="#6b5b4b">Un mismo parecer, un mismo amor</text>
+        </svg>
+      </div>
+    </section>
+    
+    <!-- Magazine Layout -->
+    <div class="magazine-layout">
+      <main class="main-content">
+        <!-- Introduction -->
+        <section class="card" id="introduction">
+          <div class="card-header">
+            <div class="card-number">1</div>
+            <h2 class="card-title">Introducción</h2>
+          </div>
+          <div class="card-content">
+            <p>"Una casa dividida contra sí misma, está condenada al fracaso." Estas palabras de Jesús resuenan con fuerza en el contexto de la iglesia de Filipos, que aunque trabajaba, evangelizaba y hacía muchas cosas para el Señor, estaba dividida.</p>
+            <p>La unidad de la iglesia es uno de los temas centrales de la carta a los filipenses, y una de las preocupaciones principales de Pablo. En esta carta, el apóstol nos señala hacia un ejemplo perfecto que debemos imitar.</p>
+            
+            <div class="interactive-element" onclick="toggleContent('intro-more')">
+              <div class="interactive-title">Pregunta Clave</div>
+              <p>¿Cómo podemos mantener la unidad en medio de nuestras diferencias?</p>
+              <div id="intro-more" style="display: none; margin-top: 15px;">
+                <p>La respuesta no está en nuestras fuerzas o estrategias humanas, sino en mirar e imitar el ejemplo de Cristo. Su humildad, obediencia y amor son el fundamento de nuestra unidad como iglesia.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Part 1 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-number">2</div>
+            <h2 class="card-title">La Actitud de los Creyentes (Filipenses 2:1-4)</h2>
+          </div>
+          <div class="card-content">
+            <div class="two-columns">
+              <div>
+                <h3>La base de la unidad</h3>
+                <p>Pablo establece cuatro realidades que ya existen en la vida de los creyentes:</p>
+                <ul>
+                  <li>Consolación en Cristo</li>
+                  <li>Consuelo de amor</li>
+                  <li>Comunión del Espíritu</li>
+                  <li>Aflicción y misericordia</li>
+                </ul>
+                
+                <p>Estas realidades espirituales deben traer como resultado natural la unidad. Si Dios camina con nosotros en nuestras dificultades, ¿cómo podemos darnos la espalda unos a otros?</p>
+              </div>
+              
+              <div>
+                <div class="quote">
+                  <div class="quote-text">"llénenme de alegría teniendo un mismo parecer, un mismo amor, unidos en alma y pensamiento."</div>
+                  <div class="quote-reference">Filipenses 2:2</div>
+                </div>
+                
+                <p>Esta unidad no significa uniformidad, sino armonía en la diversidad. Como dijo Agustín: "En lo esencial unidad, en lo secundario libertad, en todas las cosas, amor."</p>
+                
+                <div class="interactive-element" onclick="toggleContent('divisiones')">
+                  <div class="interactive-title">El Problema de las Divisiones</div>
+                  <p>Haz clic para ver el ejemplo de Evodia y Síntique</p>
+                  <div id="divisiones" style="display: none; margin-top: 15px;">
+                    <p>En Filipenses 4:2-3, Pablo menciona a Evodia y Síntique, colaboradoras en la obra del evangelio que tenían tensiones interpersonales. Esto muestra que incluso líderes espirituales pueden tener conflictos que afectan la unidad de la iglesia.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="card" style="margin-top: 20px; background: linear-gradient(180deg, #fff 0%, rgba(192,139,91,0.03) 100%);">
+              <h4>Motivaciones erradas que destruyen la unidad</h4>
+              <div class="two-columns">
+                <div>
+                  <h5>Egoísmo</h5>
+                  <p>El deseo de satisfacer nuestras necesidades, comodidad y que las cosas se hagan a nuestra manera. El egoísmo nos lleva a caer en conflictos de interés.</p>
+                </div>
+                <div>
+                  <h5>Vanagloria</h5>
+                  <p>El deseo desmedido de poder, influencia o reconocimiento. Algunos temen que otros les "roben" su posición o influencia dentro de la iglesia.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Part 2 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-number">3</div>
+            <h2 class="card-title">El Antídoto: La Humildad (Filipenses 2:3-4)</h2>
+          </div>
+          <div class="card-content">
+            <p>Pablo nos da el antídoto para el egoísmo y la vanagloria que destruyen la unidad: <strong>la humildad</strong>.</p>
+            
+            <div class="two-columns">
+              <div>
+                <h3>¿Qué es la humildad?</h3>
+                <p>La humildad no es pensar menos de uno mismo, sino pensar menos en uno mismo. Es el fruto del Espíritu que nos permite:</p>
+                <ul>
+                  <li>Ser el primero en acercarse para reconciliarse</li>
+                  <li>Reconocer nuestros errores y pecados</li>
+                  <li>Considerar a los demás como superiores a nosotros mismos</li>
+                  <li>Velar por los intereses de los demás</li>
+                </ul>
+                
+                <p><strong>"No existe camino alguno al arrepentimiento que no sea transitado a través de la puerta de la humildad."</strong></p>
+              </div>
+              
+              <div>
+                <div class="quote">
+                  <div class="quote-text">"No hagan nada por egoísmo o vanidad; más bien, con humildad consideren a los demás como superiores a ustedes mismos."</div>
+                  <div class="quote-reference">Filipenses 2:3</div>
+                </div>
+                
+                <h3>Prueba práctica de humildad</h3>
+                <p>¿Quieres saber si eres humilde? Intenta esto:</p>
+                <ul>
+                  <li>Ayuda a alguien antes de ayudarte a ti</li>
+                  <li>Ora por alguien antes de orar por ti</li>
+                  <li>Resuelve un problema ajeno antes de resolver los tuyos</li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('aplicacion-humildad')">
+              <div class="interactive-title">Aplicación Práctica</div>
+              <p>La dinámica de las diferencias</p>
+              <div id="aplicacion-humildad" style="display: none; margin-top: 15px;">
+                <p>Somos diferentes, y eso no es malo. Lo malo es cuando no estamos dispuestos a aceptar nuestras diferencias. Dios nos llama a estar unidos, no a ser iguales. Aprendamos a escuchar, aprendamos a entender. Cuando discutimos, ¿escuchas realmente o solo piensas en tu respuesta?</p>
+                <p><strong>Dile a tu hermano:</strong> "Tú también te equivocas". Ahora dile: "Yo también me equivoco". Esto es humildad.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Part 3 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-number">4</div>
+            <h2 class="card-title">La Actitud de Cristo (Filipenses 2:5-11)</h2>
+          </div>
+          <div class="card-content">
+            <p>Pablo no solo nos dice qué hacer, sino que nos señala el ejemplo perfecto: <strong>Cristo Jesús</strong>. No se nos llama a solo admirar su actitud, sino a imitarla.</p>
+            
+            <div class="quote">
+              <div class="quote-text">"La actitud de ustedes debe ser como la de Cristo Jesús, quien, siendo por naturaleza Dios, no consideró el ser igual a Dios como algo a qué aferrarse."</div>
+              <div class="quote-reference">Filipenses 2:5-6</div>
+            </div>
+            
+            <div class="two-columns">
+              <div>
+                <h3>La humillación de Cristo</h3>
+                <p>Cristo no fue simplemente humilde; <strong>se humilló</strong>. El proceso incluyó:</p>
+                <ol>
+                  <li>Dejar su gloria celestial</li>
+                  <li>Tomar forma de siervo</li>
+                  <li>Hacerse semejante a los seres humanos</li>
+                  <li>Humillarse hasta la muerte</li>
+                  <li>Muerte de cruz (la más vergonzosa)</li>
+                </ol>
+                
+                <p>La comparación más semejante sería: "Un hombre que se convirtió en cucaracha para intentar salvar a las cucarachas."</p>
+              </div>
+              
+              <div>
+                <h3>La obediencia de Cristo</h3>
+                <p>El perdón, la unidad, hacer las cosas bien incluso por personas que no lo merecen es un tema de <strong>obediencia</strong>. Cristo estaba respondiendo a un plan mayor, siendo fiel al Padre.</p>
+                
+                <p>Él dijo: "Padre, perdónalos porque no saben lo que hacen." Esto fue por obediencia, no por sentimiento.</p>
+                
+                <div class="quote">
+                  <div class="quote-text">"Por eso Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre..."</div>
+                  <div class="quote-reference">Filipenses 2:9</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('parabola-perdon')">
+              <div class="interactive-title">La Parábola del Perdón</div>
+              <p>Mateo 18:21-35 - Haz clic para entender la magnitud del perdón</p>
+              <div id="parabola-perdon" style="display: none; margin-top: 15px;">
+                <p>Un hombre debía 10.000 talentos (equivalente a 164,383 años de trabajo). Esta deuda impagable fue perdonada por el rey. Luego, este mismo hombre se negó a perdonar una deuda de 100 denarios (3 meses de trabajo).</p>
+                <p><strong>Aplicación:</strong> Dios no mira el perdón desde la perspectiva de lo que otros te deben, sino desde lo que a ti te fue perdonado. Tu deuda era impagable, y Dios te perdonó. ¿No puedes perdonar una ofensa menor?</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Conclusion -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-number">5</div>
+            <h2 class="card-title">Conclusión: Un Ejemplo Digno de Imitar</h2>
+          </div>
+          <div class="card-content">
+            <p>Vivimos en un mundo de gente cansada y agobiada, donde las relaciones interpersonales son complicadas. Tristemente, la iglesia no es la excepción. Pero tenemos en Cristo un ejemplo que sana, restaura y da descanso.</p>
+            
+            <div class="two-columns">
+              <div>
+                <h3>Cambia el foco de atención</h3>
+                <p>Dios quiere que cambies el foco de atención. Normalmente nos centramos en lo que otros nos hicieron: "Fulano me dijo... Fulano hizo..."</p>
+                <p>Pero en el juicio final, no serás testigo de tu hermano. Dios te juzgará a ti por tus actitudes y acciones. La única persona que puedes cambiar eres tú.</p>
+              </div>
+              
+              <div>
+                <h3>El descanso verdadero</h3>
+                <p>Jesús dijo: "Vengan a mí todos los que estén cansados y agobiados, y yo los haré descansar... aprendan de mí, que soy manso y humilde de corazón, y hallarán descanso para sus almas."</p>
+                <p>El descanso para la tormenta de nuestro corazón no se encuentra en ganar debates o tener la razón, sino en imitar a Cristo.</p>
+              </div>
+            </div>
+            
+            <div class="quote" style="margin-top: 20px;">
+              <div class="quote-text">"El centro de la unidad de la iglesia descansa en el carácter de Cristo, en la obra de Cristo."</div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent('aplicacion-final')">
+              <div class="interactive-title">Aplicación Final</div>
+              <p>¿Cómo aplicarás este mensaje esta semana?</p>
+              <div id="aplicacion-final" style="display: none; margin-top: 15px;">
+                <ul>
+                  <li>Identifica una relación que necesita reconciliación</li>
+                  <li>Toma la iniciativa, aunque no seas el ofensor</li>
+                  <li>Recuerda la deuda impagable que Dios te perdonó</li>
+                  <li>Pide a Dios la fuerza para imitar a Cristo en humildad</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">Preguntas para discusión</h3>
+          <ol>
+            <li>¿Qué significa para ti "tener un mismo parecer" en la iglesia?</li>
+            <li>¿Cómo puedes aplicar la humildad de Cristo en tus relaciones difíciles?</li>
+            <li>¿Qué pasos prácticos puedes tomar esta semana para promover la unidad?</li>
+            <li>¿Cómo cambia tu perspectiva al recordar la deuda que Dios te perdonó?</li>
+          </ol>
+        </div>
+        
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">Conceptos Clave</h3>
+          <div class="tags">
+            <div class="tag">Unidad</div>
+            <div class="tag">Humildad</div>
+            <div class="tag">Egoísmo</div>
+            <div class="tag">Vanagloria</div>
+            <div class="tag">Perdón</div>
+            <div class="tag">Imitación de Cristo</div>
+            <div class="tag">Obediencia</div>
+            <div class="tag">Reconciliación</div>
+          </div>
+        </div>
+        
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">Textos para Profundizar</h3>
+          <p>Si deseas estudiar más sobre este tema:</p>
+          <ul>
+            <li>Filipenses 4:2-3 - El caso de Evodia y Síntique</li>
+            <li>Mateo 18:21-35 - La parábola del perdón</li>
+            <li>Efesios 4:1-16 - La unidad del Espíritu</li>
+            <li>Juan 17:20-23 - La oración de Jesús por la unidad</li>
+            <li>1 Corintios 12:12-27 - El cuerpo de Cristo</li>
+          </ul>
+        </div>
+        
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">Para Reflexionar</h3>
+          <p><strong>Cita de Agustín:</strong> "En lo esencial unidad, en lo secundario libertad, en todas las cosas, amor."</p>
+          <p><strong>Pregunta:</strong> ¿Qué es "esencial" y qué es "secundario" en la vida de tu iglesia?</p>
+        </div>
+      </aside>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Iglesia Bautista de Sola — Solo Cristo Salva</p>
+      <p>Estudio bíblico: "Un ejemplo digno de imitar" - Filipenses 2:1-11</p>
+    </footer>
+  </div>
+
+  <script>
+    // Función para desplazarse suavemente a una sección
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+    
+    // Función para mostrar/ocultar contenido adicional
+    function toggleContent(elementId) {
+      const element = document.getElementById(elementId);
+      if (element.style.display === 'none' || element.style.display === '') {
+        element.style.display = 'block';
+      } else {
+        element.style.display = 'none';
+      }
+    }
+    
+    // Añadir interactividad a las tarjetas
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.card');
+      
+      cards.forEach(card => {
+        card.addEventListener('click', function(e) {
+          // Solo activar si no se hizo clic en un elemento interactivo interno
+          if (!e.target.closest('.interactive-element')) {
+            this.classList.toggle('expanded');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
